@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- pacs.002: FI To FI Payment Status Report. A bank tells the sender whether a payment was accepted or rejected. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.16">
+  <FIToFIPmtStsRpt>
+    <GrpHdr>
+      <MsgId>STS-2026-0001</MsgId>
+      <CreDtTm>2026-01-15T10:35:00Z</CreDtTm>
+    </GrpHdr>
+    <!-- Which original message this report refers to -->
+    <OrgnlGrpInfAndSts>
+      <OrgnlMsgId>MSG-2026-0001</OrgnlMsgId>
+      <OrgnlMsgNmId>pacs.008.001.14</OrgnlMsgNmId>
+    </OrgnlGrpInfAndSts>
+    <!-- Status of one payment from that message -->
+    <TxInfAndSts>
+      <StsId>STS-TX-0001</StsId>
+      <OrgnlInstrId>INSTR-0001</OrgnlInstrId>
+      <OrgnlEndToEndId>E2E-INV-7788</OrgnlEndToEndId>
+      <OrgnlUETR>eb6305c9-1f7f-49de-aed0-16487c27b42d</OrgnlUETR>
+      <!-- RJCT = rejected. Other codes: ACSP (accepted, settlement in process), ACSC (settlement completed), ACCP (accepted) -->
+      <TxSts>RJCT</TxSts>
+      <StsRsnInf>
+        <Rsn><Cd>AC04</Cd></Rsn>
+        <AddtlInf>Creditor account closed</AddtlInf>
+      </StsRsnInf>
+    </TxInfAndSts>
+  </FIToFIPmtStsRpt>
+</Document>

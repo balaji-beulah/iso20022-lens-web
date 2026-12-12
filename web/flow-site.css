@@ -1,0 +1,17 @@
+/* Website adjustments to the flow view. Selectors here are written with the .flow prefix because the
+   shared stylesheet is wrapped in .flow at build time, so none of it can touch the rest of the page. */
+.flow { font-family: var(--font); font-size: 15px; color: var(--fg); }
+.flow button { min-height: 34px; border-radius: 4px; padding: 4px 12px; }
+.flow select { min-height: 34px; border-radius: 4px; }
+.flow button:disabled { opacity: 0.6; }
+.flow .diagram { padding-bottom: 4px; }
+
+@media (max-width: 520px) {
+  .flow .details { grid-template-columns: 1fr; }
+  .flow .caption { min-height: 0; }
+  .flow .controls { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow .stage { transition: none; }
+}

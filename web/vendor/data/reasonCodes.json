@@ -1,0 +1,41 @@
+{
+  "status": [
+    { "code": "AC01", "name": "Incorrect account number", "description": "The account number is invalid or missing." },
+    { "code": "AC04", "name": "Closed account number", "description": "The account number points to a closed account." },
+    { "code": "AC06", "name": "Blocked account", "description": "The account is blocked, so it cannot be credited or debited." },
+    { "code": "AG01", "name": "Transaction forbidden", "description": "This type of transaction is not allowed on this account." },
+    { "code": "AM04", "name": "Insufficient funds", "description": "There is not enough money in the account to make the payment." },
+    { "code": "AM05", "name": "Duplication", "description": "The payment looks like a duplicate of one already received." },
+    { "code": "BE04", "name": "Missing creditor address", "description": "The creditor's address is required but missing." },
+    { "code": "FF01", "name": "Invalid file format", "description": "The message failed format or syntax checks." },
+    { "code": "MS03", "name": "Not specified reason (agent)", "description": "The bank did not give a specific reason." },
+    { "code": "RR04", "name": "Regulatory reason", "description": "The payment was stopped for regulatory reasons." }
+  ],
+  "return": [
+    { "code": "AC01", "name": "Incorrect account number", "description": "The account number is invalid or missing." },
+    { "code": "AC04", "name": "Closed account number", "description": "The account was closed after the payment was sent." },
+    { "code": "AC06", "name": "Blocked account", "description": "The account is blocked and cannot be credited." },
+    { "code": "AM05", "name": "Duplication", "description": "The payment was received twice; the copy is sent back." },
+    { "code": "BE01", "name": "Inconsistent with end customer", "description": "The creditor named does not match the account holder." },
+    { "code": "CUST", "name": "Requested by customer", "description": "The creditor asked for the money to be sent back." },
+    { "code": "FOCR", "name": "Following cancellation request", "description": "Returned because a cancellation request (camt.056) was accepted." },
+    { "code": "MD07", "name": "End customer deceased", "description": "The account holder has died." },
+    { "code": "RR04", "name": "Regulatory reason", "description": "Returned for regulatory reasons." }
+  ],
+  "cancellation": [
+    { "code": "DUPL", "name": "Duplicate payment", "description": "The payment was sent more than once by mistake." },
+    { "code": "AM09", "name": "Wrong amount", "description": "The amount sent was not the amount agreed." },
+    { "code": "CUST", "name": "Requested by customer", "description": "The debtor asked its bank to recall the payment." },
+    { "code": "FRAD", "name": "Fraudulent origin", "description": "The payment is believed to be the result of fraud." },
+    { "code": "TECH", "name": "Technical problem", "description": "A technical problem caused an incorrect payment." },
+    { "code": "AC03", "name": "Wrong creditor account", "description": "The payment was sent to the wrong account." }
+  ],
+  "cancellationRejection": [
+    { "code": "CUST", "name": "Customer decision", "description": "The creditor refused to give the money back." },
+    { "code": "AC04", "name": "Closed account number", "description": "The creditor's account is closed, so the funds cannot be taken back from it." },
+    { "code": "AM04", "name": "Insufficient funds", "description": "There is no longer enough money in the creditor's account." },
+    { "code": "ARDT", "name": "Already returned", "description": "The payment has already been returned." },
+    { "code": "NOAS", "name": "No answer from customer", "description": "The creditor did not respond to the request." },
+    { "code": "LEGL", "name": "Legal decision", "description": "A legal decision prevents the return of the funds." }
+  ]
+}

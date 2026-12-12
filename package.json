@@ -1,0 +1,21 @@
+{
+  "name": "iso20022-lens-web",
+  "version": "0.0.5",
+  "private": true,
+  "description": "ISO 20022 Lens website: learn payment messages (pacs, pain, camt). Run animated payment scenarios, read commented samples and build responses, all in the browser.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/balaji-beulah/iso20022-lens-web.git" },
+  "homepage": "https://balaji-beulah.github.io/iso20022-lens-web/",
+  "scripts": {
+    "build:web": "node scripts/build-web.js",
+    "serve:web": "node scripts/serve-web.js",
+    "typecheck:web": "tsc -p web/tsconfig.json",
+    "test:web": "npm run typecheck:web && npm run build:web && node web-test/web.js",
+    "package:web": "node scripts/package-web.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "typescript": "^5.4.0"
+  },
+  "engines": { "node": ">=22" }
+}

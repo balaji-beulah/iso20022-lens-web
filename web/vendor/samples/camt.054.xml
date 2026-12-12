@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- camt.054: Bank To Customer Debit Credit Notification. A bank tells the customer about a posting as it happens. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.054.001.14">
+  <BkToCstmrDbtCdtNtfctn>
+    <GrpHdr>
+      <MsgId>NTF-2026-0001</MsgId>
+      <CreDtTm>2026-01-15T14:20:00Z</CreDtTm>
+    </GrpHdr>
+    <Ntfctn>
+      <Id>NTF-ACME-0001</Id>
+      <CreDtTm>2026-01-15T14:20:00Z</CreDtTm>
+      <Acct>
+        <Id><IBAN>FR1420041010050500013M02606</IBAN></Id>
+        <Ccy>EUR</Ccy>
+      </Acct>
+      <!-- A credit of 1000.00 just booked on the account -->
+      <Ntry>
+        <NtryRef>ENTRY-0042</NtryRef>
+        <Amt Ccy="EUR">1000.00</Amt>
+        <CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <BookgDt><Dt>2026-01-15</Dt></BookgDt>
+        <ValDt><Dt>2026-01-15</Dt></ValDt>
+        <AcctSvcrRef>BANKREF-554433</AcctSvcrRef>
+        <!-- Required: bank transaction code (domain/family). Here a proprietary code is used -->
+        <BkTxCd>
+          <Prtry><Cd>TRF-IN</Cd></Prtry>
+        </BkTxCd>
+        <NtryDtls>
+          <TxDtls>
+            <Refs>
+              <EndToEndId>E2E-INV-7788</EndToEndId>
+            </Refs>
+            <RltdPties>
+              <Dbtr><Pty><Nm>Acme GmbH</Nm></Pty></Dbtr>
+            </RltdPties>
+            <RmtInf>
+              <Ustrd>Invoice 7788 January services</Ustrd>
+            </RmtInf>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+    </Ntfctn>
+  </BkToCstmrDbtCdtNtfctn>
+</Document>

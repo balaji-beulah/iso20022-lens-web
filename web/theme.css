@@ -1,0 +1,95 @@
+/* One palette for the whole site (the page and the flow view inside it).
+   Dark is the default; "auto" follows the visitor's system setting; the toggle forces light or dark.
+   Contrast was checked: text 4.5:1 or better, graphics and borders of controls 3:1 or better. */
+:root {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --fg: #cccccc;
+  --muted: #9d9d9d;
+  --panel: #252526;
+  --border: #454545;
+  --line: var(--border);
+  --hover: #2a2d2e;
+  --link: #3794ff;
+  --btn-bg: #0e639c;
+  --btn-fg: #ffffff;
+  --btn2-bg: #3a3d41;
+  --btn2-fg: #ffffff;
+  --pacs: #3794ff;
+  --camt: #89d185;
+  --pain: #b180d7;
+  --bad: #f14c4c;
+  --warn: #d18616;
+  --ref: #cca700;
+  --focus: #007fd4;
+  --input-bg: #3c3c3c;
+  --input-fg: #f0f0f0;
+  --input-border: #8c8c8c;
+  --hl: rgba(234, 92, 0, 0.33);
+  --code-comment: #6a9955;
+  --code-tag: #569cd6;
+  --code-attr: #9cdcfe;
+  --code-str: #ce9178;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #3b3b3b;
+    --muted: #636363;
+    --panel: #f3f3f3;
+    --border: #c8c8c8;
+    --hover: #f2f2f2;
+    --link: #005fb8;
+    --btn-bg: #005fb8;
+    --btn-fg: #ffffff;
+    --btn2-bg: #e5e5e5;
+    --btn2-fg: #3b3b3b;
+    --pacs: #0a64c8;
+    --camt: #2e7a2b;
+    --pain: #652d90;
+    --bad: #c4160a;
+    --warn: #a85a00;
+    --ref: #7a5800;
+    --focus: #005fb8;
+    --input-bg: #ffffff;
+    --input-fg: #3b3b3b;
+    --input-border: #848484;
+    --code-comment: #00700a;
+    --code-tag: #800000;
+    --code-attr: #c00000;
+    --code-str: #a31515;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #3b3b3b;
+  --muted: #636363;
+  --panel: #f3f3f3;
+  --border: #c8c8c8;
+  --hover: #f2f2f2;
+  --link: #005fb8;
+  --btn-bg: #005fb8;
+  --btn-fg: #ffffff;
+  --btn2-bg: #e5e5e5;
+  --btn2-fg: #3b3b3b;
+  --pacs: #0a64c8;
+  --camt: #2e7a2b;
+  --pain: #652d90;
+  --bad: #c4160a;
+  --warn: #a85a00;
+  --ref: #7a5800;
+  --focus: #005fb8;
+  --input-bg: #ffffff;
+  --input-fg: #3b3b3b;
+  --input-border: #848484;
+  --code-comment: #00700a;
+  --code-tag: #800000;
+  --code-attr: #c00000;
+  --code-str: #a31515;
+}

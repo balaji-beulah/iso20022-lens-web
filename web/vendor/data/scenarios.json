@@ -1,0 +1,93 @@
+{
+  "actors": {
+    "debtor": { "label": "Debtor", "kind": "customer" },
+    "debtorAgent": { "label": "Debtor Bank", "kind": "bank" },
+    "correspondent": { "label": "Correspondent", "kind": "bank" },
+    "creditorAgent": { "label": "Creditor Bank", "kind": "bank" },
+    "creditor": { "label": "Creditor", "kind": "customer" }
+  },
+  "stages": [
+    { "id": "initiated", "label": "Initiated", "tone": "progress", "track": true },
+    { "id": "sent", "label": "Sent", "tone": "progress", "track": true },
+    { "id": "settled", "label": "Settled", "tone": "good", "track": true },
+    { "id": "rejected", "label": "Rejected", "tone": "bad" },
+    { "id": "cancelling", "label": "Cancellation requested", "tone": "warn" },
+    { "id": "cancelled", "label": "Cancelled", "tone": "warn" },
+    { "id": "returned", "label": "Returned", "tone": "warn" }
+  ],
+  "scenarios": [
+    {
+      "id": "happy-path",
+      "title": "Happy path: credit transfer settled",
+      "summary": "A customer pays an invoice. The payment is settled between the banks, the creditor is notified and the debtor sees the debit on its statement.",
+      "steps": [
+        { "type": "pain.001", "from": "debtor", "to": "debtorAgent", "stage": "initiated", "caption": "The customer has instructed its bank. No money has moved yet.", "note": "The customer sends a payment instruction to its bank." },
+        { "type": "pacs.008", "from": "debtorAgent", "to": "creditorAgent", "stage": "sent", "caption": "The payment is on its way between the banks. Nothing has settled yet.", "note": "The debtor bank passes the payment on to the creditor bank. New MsgId and InstrId, same EndToEndId, new UETR." },
+        { "type": "pacs.002", "from": "creditorAgent", "to": "debtorAgent", "params": { "status": "ACSC" }, "stage": "settled", "caption": "The banks have settled. The money has moved from the debtor bank to the creditor bank.", "note": "The creditor bank confirms the payment was settled (ACSC)." },
+        { "type": "camt.054", "from": "creditorAgent", "to": "creditor", "stage": "settled", "caption": "The creditor now knows the money has arrived.", "note": "The creditor is told that the money arrived." },
+        { "type": "camt.053", "from": "debtorAgent", "to": "debtor", "stage": "settled", "caption": "The debtor's statement shows the debit. The payment is complete.", "note": "At the end of the day the debtor's statement shows the debit." }
+      ]
+    },
+    {
+      "id": "rejected",
+      "title": "Rejected: creditor bank refuses the payment",
+      "summary": "The creditor bank cannot credit the account and rejects the payment. The rejection travels back to the customer. No money moves.",
+      "reason": { "set": "status", "default": "AC04", "prompt": "Why does the creditor bank reject the payment?" },
+      "steps": [
+        { "type": "pain.001", "from": "debtor", "to": "debtorAgent", "stage": "initiated", "caption": "The customer has instructed its bank. No money has moved yet.", "note": "The customer sends a payment instruction to its bank." },
+        { "type": "pacs.008", "from": "debtorAgent", "to": "creditorAgent", "stage": "sent", "caption": "The payment is on its way between the banks. Nothing has settled yet.", "note": "The debtor bank passes the payment on to the creditor bank." },
+        { "type": "pacs.002", "from": "creditorAgent", "to": "debtorAgent", "params": { "status": "RJCT", "reason": "$reason" }, "stage": "rejected", "caption": "The creditor bank refused the payment. No money has moved.", "note": "The creditor bank rejects the payment (RJCT) with a reason code." },
+        { "type": "pain.002", "from": "debtorAgent", "to": "debtor", "params": { "status": "RJCT", "reason": "$reason", "relay": "true" }, "stage": "rejected", "caption": "The customer has been told. The payment is finished and unpaid.", "note": "The debtor bank tells its customer, using the customer's own references from the pain.001." }
+      ]
+    },
+    {
+      "id": "returned",
+      "title": "Returned after settlement",
+      "summary": "The payment is settled, but the creditor bank later cannot apply it and sends the money back with a pacs.004.",
+      "reason": { "set": "return", "default": "AC04", "prompt": "Why is the money sent back?" },
+      "steps": [
+        { "type": "pacs.008", "from": "debtorAgent", "to": "creditorAgent", "stage": "sent", "caption": "The payment is on its way between the banks. Nothing has settled yet.", "note": "The debtor bank sends the payment." },
+        { "type": "pacs.002", "from": "creditorAgent", "to": "debtorAgent", "params": { "status": "ACSC" }, "stage": "settled", "caption": "The banks have settled. The money has moved to the creditor bank.", "note": "Settlement completed (ACSC). The money has moved." },
+        { "type": "pacs.004", "from": "creditorAgent", "to": "debtorAgent", "params": { "reason": "$reason" }, "stage": "returned", "caption": "The money is back with the debtor bank. A return is a new settlement in the opposite direction.", "note": "Later, the creditor bank returns the funds. A return is a new settlement in the opposite direction, not a rejection." }
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancellation request (recall)",
+      "summary": "The debtor bank asks for a settled payment back. The creditor bank either accepts and returns the money, or refuses.",
+      "reason": { "set": "cancellation", "default": "DUPL", "prompt": "Why does the debtor bank ask to cancel?" },
+      "outcome": {
+        "prompt": "How does the creditor bank answer?",
+        "options": [
+          { "id": "accepted", "label": "Accept", "detail": "camt.029 CNCL, then the money is returned with a pacs.004 (FOCR)" },
+          { "id": "rejected", "label": "Reject", "detail": "camt.029 RJCR with a reason, the payment stands", "reasonSet": "cancellationRejection", "reasonDefault": "CUST" }
+        ]
+      },
+      "steps": [
+        { "type": "pacs.008", "from": "debtorAgent", "to": "creditorAgent", "stage": "sent", "caption": "The payment is on its way between the banks. Nothing has settled yet.", "note": "The debtor bank sends the payment." },
+        { "type": "pacs.002", "from": "creditorAgent", "to": "debtorAgent", "params": { "status": "ACSC" }, "stage": "settled", "caption": "The banks have settled. The money has moved to the creditor bank.", "note": "Settlement completed (ACSC)." },
+        { "type": "camt.056", "from": "debtorAgent", "to": "creditorAgent", "params": { "reason": "$reason" }, "stage": "cancelling", "caption": "The debtor bank has asked for the money back. The payment stays settled until the creditor bank agrees.", "note": "The debtor bank asks for the payment to be cancelled and opens a case." },
+        {
+          "type": "camt.029", "from": "creditorAgent", "to": "debtorAgent", "params": { "outcome": "$outcome", "reason": "$outcomeReason" },
+          "stage": "cancelled", "caption": "The creditor bank agreed to cancel. The funds will follow in a return.",
+          "byOutcome": { "rejected": { "stage": "settled", "caption": "The creditor bank refused. The payment stands and the money stays with the creditor." } },
+          "note": "The creditor bank answers the case."
+        },
+        { "type": "pacs.004", "from": "creditorAgent", "to": "debtorAgent", "params": { "reason": "FOCR" }, "when": { "outcome": "accepted" }, "stage": "returned", "caption": "The funds are back with the debtor bank. The payment is cancelled and returned.", "note": "Because the cancellation was accepted, the funds are returned (FOCR = following cancellation request)." }
+      ]
+    },
+    {
+      "id": "cover",
+      "title": "Cover payment through a correspondent",
+      "summary": "The two banks have no account with each other. The payment details go directly in a pacs.008 (COVE), and the money moves through a correspondent bank in a pacs.009 COV.",
+      "currency": "USD",
+      "steps": [
+        { "type": "pacs.008", "from": "debtorAgent", "to": "creditorAgent", "params": { "settlement": "COVE" }, "stage": "sent", "caption": "The creditor bank knows about the payment, but the money has not reached it yet.", "note": "The debtor bank sends the customer payment details straight to the creditor bank. SttlmMtd COVE: settlement is covered separately." },
+        { "type": "pacs.009", "from": "debtorAgent", "to": "correspondent", "stage": "sent", "caption": "The debtor bank is moving the money through the correspondent bank.", "note": "The debtor bank sends the money through the correspondent, with the customer payment copied in UndrlygCstmrCdtTrf." },
+        { "type": "camt.054", "from": "correspondent", "to": "creditorAgent", "params": { "account": "nostro" }, "stage": "sent", "caption": "The creditor bank's account at the correspondent was credited. The cover has arrived.", "note": "The correspondent tells the creditor bank that its account was credited. Matching UETR and EndToEndId link it to the pacs.008." },
+        { "type": "pacs.002", "from": "creditorAgent", "to": "debtorAgent", "params": { "status": "ACSC" }, "stage": "settled", "caption": "With the cover received, the creditor bank confirms settlement.", "note": "With the cover received, the creditor bank credits its customer and confirms ACSC." },
+        { "type": "camt.054", "from": "creditorAgent", "to": "creditor", "stage": "settled", "caption": "The creditor now knows the money has arrived.", "note": "The creditor is told that the money arrived." }
+      ]
+    }
+  ]
+}

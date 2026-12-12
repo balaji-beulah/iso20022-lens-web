@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- pacs.004: Payment Return. A bank sends back money from a payment that was already settled. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.004.001.15">
+  <PmtRtr>
+    <GrpHdr>
+      <MsgId>RTR-2026-0001</MsgId>
+      <CreDtTm>2026-01-16T09:00:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <TtlRtrdIntrBkSttlmAmt Ccy="EUR">1000.00</TtlRtrdIntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-01-16</IntrBkSttlmDt>
+      <SttlmInf>
+        <SttlmMtd>INDA</SttlmMtd>
+      </SttlmInf>
+    </GrpHdr>
+    <!-- The original message being returned -->
+    <OrgnlGrpInf>
+      <OrgnlMsgId>MSG-2026-0001</OrgnlMsgId>
+      <OrgnlMsgNmId>pacs.008.001.14</OrgnlMsgNmId>
+    </OrgnlGrpInf>
+    <!-- One returned payment -->
+    <TxInf>
+      <RtrId>RTR-TX-0001</RtrId>
+      <OrgnlInstrId>INSTR-0001</OrgnlInstrId>
+      <OrgnlEndToEndId>E2E-INV-7788</OrgnlEndToEndId>
+      <OrgnlUETR>eb6305c9-1f7f-49de-aed0-16487c27b42d</OrgnlUETR>
+      <OrgnlIntrBkSttlmAmt Ccy="EUR">1000.00</OrgnlIntrBkSttlmAmt>
+      <RtrdIntrBkSttlmAmt Ccy="EUR">1000.00</RtrdIntrBkSttlmAmt>
+      <ChrgBr>SHAR</ChrgBr>
+      <!-- Why the payment is returned. AC04 = closed account number -->
+      <RtrRsnInf>
+        <Rsn><Cd>AC04</Cd></Rsn>
+        <AddtlInf>Creditor account closed</AddtlInf>
+      </RtrRsnInf>
+    </TxInf>
+  </PmtRtr>
+</Document>

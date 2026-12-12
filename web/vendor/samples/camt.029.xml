@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- camt.029: Resolution Of Investigation. The answer to a cancellation request (camt.056). -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.029.001.14">
+  <RsltnOfInvstgtn>
+    <!-- Assignment: the answer goes back from the creditor's bank to the debtor's bank -->
+    <Assgnmt>
+      <Id>RES-2026-0001</Id>
+      <Assgnr>
+        <Agt><FinInstnId><BICFI>BNPAFRPPXXX</BICFI></FinInstnId></Agt>
+      </Assgnr>
+      <Assgne>
+        <Agt><FinInstnId><BICFI>COBADEFFXXX</BICFI></FinInstnId></Agt>
+      </Assgne>
+      <CreDtTm>2026-01-15T16:00:00Z</CreDtTm>
+    </Assgnmt>
+    <!-- Overall outcome. CNCL = cancelled as requested. RJCR = cancellation request rejected -->
+    <Sts>
+      <Conf>CNCL</Conf>
+    </Sts>
+    <CxlDtls>
+      <OrgnlGrpInfAndSts>
+        <OrgnlMsgId>MSG-2026-0001</OrgnlMsgId>
+        <OrgnlMsgNmId>pacs.008.001.14</OrgnlMsgNmId>
+      </OrgnlGrpInfAndSts>
+      <TxInfAndSts>
+        <CxlStsId>RES-TX-0001</CxlStsId>
+        <OrgnlInstrId>INSTR-0001</OrgnlInstrId>
+        <OrgnlEndToEndId>E2E-INV-7788</OrgnlEndToEndId>
+        <OrgnlUETR>eb6305c9-1f7f-49de-aed0-16487c27b42d</OrgnlUETR>
+        <!-- ACCR = cancellation accepted. The money is then sent back with a pacs.004 -->
+        <TxCxlSts>ACCR</TxCxlSts>
+      </TxInfAndSts>
+    </CxlDtls>
+  </RsltnOfInvstgtn>
+</Document>

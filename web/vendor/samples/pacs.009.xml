@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- pacs.009: Financial Institution Credit Transfer. A bank moves its own funds to another bank (no customer in the payment). -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.009.001.13">
+  <FICdtTrf>
+    <GrpHdr>
+      <MsgId>FI-2026-0001</MsgId>
+      <CreDtTm>2026-01-15T11:00:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <TtlIntrBkSttlmAmt Ccy="EUR">5000000.00</TtlIntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-01-15</IntrBkSttlmDt>
+      <SttlmInf>
+        <SttlmMtd>INDA</SttlmMtd>
+      </SttlmInf>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <InstrId>FI-INSTR-0001</InstrId>
+        <EndToEndId>FI-E2E-0001</EndToEndId>
+        <UETR>3f8a2b6c-5d41-4c0e-9b7a-1e2f3a4b5c6d</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="EUR">5000000.00</IntrBkSttlmAmt>
+      <InstgAgt>
+        <FinInstnId><BICFI>COBADEFFXXX</BICFI></FinInstnId>
+      </InstgAgt>
+      <InstdAgt>
+        <FinInstnId><BICFI>BNPAFRPPXXX</BICFI></FinInstnId>
+      </InstdAgt>
+      <!-- In pacs.009 the debtor and creditor are banks, not customers -->
+      <Dbtr>
+        <FinInstnId><BICFI>COBADEFFXXX</BICFI></FinInstnId>
+      </Dbtr>
+      <Cdtr>
+        <FinInstnId><BICFI>BNPAFRPPXXX</BICFI></FinInstnId>
+      </Cdtr>
+    </CdtTrfTxInf>
+  </FICdtTrf>
+</Document>

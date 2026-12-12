@@ -1,0 +1,30 @@
+/* The flow view's stylesheet (shared with the VS Code extension) reads --vscode-* variables.
+   Here they are mapped to the website palette in theme.css. */
+:root {
+  --vscode-editor-background: var(--bg);
+  --vscode-foreground: var(--fg);
+  --vscode-descriptionForeground: var(--muted);
+  --vscode-panel-border: var(--border);
+  --vscode-focusBorder: var(--focus);
+  --vscode-sideBar-background: var(--panel);
+  --vscode-list-hoverBackground: var(--hover);
+  --vscode-textLink-foreground: var(--link);
+  --vscode-button-background: var(--btn-bg);
+  --vscode-button-foreground: var(--btn-fg);
+  --vscode-button-hoverBackground: var(--btn-bg);
+  --vscode-button-secondaryBackground: var(--btn2-bg);
+  --vscode-button-secondaryForeground: var(--btn2-fg);
+  --vscode-dropdown-background: var(--input-bg);
+  --vscode-dropdown-foreground: var(--input-fg);
+  --vscode-dropdown-border: var(--input-border);
+  --vscode-editor-findMatchHighlightBackground: var(--hl);
+  --vscode-charts-blue: var(--pacs);
+  --vscode-charts-green: var(--camt);
+  --vscode-charts-purple: var(--pain);
+  --vscode-charts-red: var(--bad);
+  --vscode-charts-orange: var(--warn);
+  --vscode-charts-yellow: var(--ref);
+  --vscode-font-family: var(--font);
+  --vscode-font-size: 15px;
+  --vscode-editor-font-family: var(--mono);
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "family": "pacs — Payments Clearing and Settlement",
+    "description": "Messages exchanged between banks to clear and settle payments.",
+    "messages": [
+      { "id": "pacs.008", "title": "FI To FI Customer Credit Transfer", "summary": "A bank instructs another bank to credit a customer's account. The interbank equivalent of a customer payment (replaces SWIFT MT103).", "sample": "pacs.008.xml" },
+      { "id": "pacs.009", "title": "Financial Institution Credit Transfer", "summary": "A bank moves its own funds to another bank, with no customer in the payment, for example to cover or fund a position (replaces SWIFT MT202).", "sample": "pacs.009.xml" },
+      { "id": "pacs.002", "title": "FI To FI Payment Status Report", "summary": "Tells the sender whether a payment was accepted, rejected or settled, with a reason code when it is rejected.", "sample": "pacs.002.xml" },
+      { "id": "pacs.004", "title": "Payment Return", "summary": "Sends money back after a payment was already settled, for example because the account is closed. Carries a return reason.", "sample": "pacs.004.xml" }
+    ]
+  },
+  {
+    "family": "pain — Payments Initiation",
+    "description": "Messages between a customer and their bank to start or manage payments.",
+    "messages": [
+      { "id": "pain.001", "title": "Customer Credit Transfer Initiation", "summary": "A corporate or individual asks their bank to make one or more credit transfers. Typically a file of payments.", "sample": "pain.001.xml" },
+      { "id": "pain.002", "title": "Customer Payment Status Report", "summary": "The bank tells the customer whether the payments in their pain.001 file were accepted or rejected, at file, batch and payment level.", "sample": "pain.002.xml" }
+    ]
+  },
+  {
+    "family": "camt — Cash Management",
+    "description": "Account reporting, statements and investigations from bank to customer.",
+    "messages": [
+      { "id": "camt.052", "title": "Bank To Customer Account Report", "summary": "Intraday report of an account's balances (opening, interim booked, interim available) and recent movements.", "sample": "camt.052.xml" },
+      { "id": "camt.053", "title": "Bank To Customer Statement", "summary": "End-of-day statement listing opening and closing balances and all booked entries for an account (replaces SWIFT MT940).", "sample": "camt.053.xml" },
+      { "id": "camt.054", "title": "Bank To Customer Debit Credit Notification", "summary": "Real-time notice of an individual debit or credit posted to an account (similar to SWIFT MT900/MT910).", "sample": "camt.054.xml" },
+      { "id": "camt.056", "title": "FI To FI Payment Cancellation Request", "summary": "A bank asks another bank to cancel a payment it sent earlier, giving a reason such as duplicate or fraud (replaces SWIFT MT192).", "sample": "camt.056.xml" },
+      { "id": "camt.029", "title": "Resolution Of Investigation", "summary": "The answer to a cancellation request: accepted (then the money is returned with a pacs.004) or rejected (replaces SWIFT MT196).", "sample": "camt.029.xml" }
+    ]
+  }
+]

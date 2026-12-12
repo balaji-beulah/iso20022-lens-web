@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- pain.002: Customer Payment Status Report. The bank tells the customer what happened to the payments in their pain.001. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.002.001.15">
+  <CstmrPmtStsRpt>
+    <GrpHdr>
+      <MsgId>PSR-2026-0001</MsgId>
+      <CreDtTm>2026-01-15T09:30:00Z</CreDtTm>
+    </GrpHdr>
+    <!-- Which original pain.001 file this report is about, and the status of the whole file -->
+    <OrgnlGrpInfAndSts>
+      <OrgnlMsgId>PAIN-2026-0001</OrgnlMsgId>
+      <OrgnlMsgNmId>pain.001.001.13</OrgnlMsgNmId>
+      <!-- RJCT = the whole file was rejected. Other codes: ACCP accepted, PART partially accepted -->
+      <GrpSts>RJCT</GrpSts>
+    </OrgnlGrpInfAndSts>
+    <!-- Status of one payment information block from that file -->
+    <OrgnlPmtInfAndSts>
+      <OrgnlPmtInfId>PMT-001</OrgnlPmtInfId>
+      <PmtInfSts>RJCT</PmtInfSts>
+      <!-- Status of one payment inside the block -->
+      <TxInfAndSts>
+        <StsId>PSR-TX-0001</StsId>
+        <OrgnlInstrId>INSTR-001</OrgnlInstrId>
+        <OrgnlEndToEndId>E2E-INV-1234</OrgnlEndToEndId>
+        <TxSts>RJCT</TxSts>
+        <StsRsnInf>
+          <!-- AM04 = insufficient funds -->
+          <Rsn><Cd>AM04</Cd></Rsn>
+          <AddtlInf>Insufficient funds on debtor account</AddtlInf>
+        </StsRsnInf>
+      </TxInfAndSts>
+    </OrgnlPmtInfAndSts>
+  </CstmrPmtStsRpt>
+</Document>
